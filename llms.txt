@@ -1,0 +1,39 @@
+# Agent Office - llms.txt
+
+> Standalone local 16-bit pixel-art virtual office visualizing live Antigravity IDE agents and OpenCode workers with zero LLM token cost.
+
+## Docs Map
+- `PRODUCT.md`: Vision, aesthetic direction, core features, non-goals, stack rationale.
+- `docs/ARCHITECTURE.md`: Data shapes, 3-source collector, rendering layers, BFS pathfinding, invariants.
+
+## Key Paths
+- `server/activity.mjs`: Tool-to-activity mapping and secret redaction.
+- `server/transcripts.mjs`: Read-only incremental parser for `~/.gemini/antigravity/brain/*/.system_generated/logs/transcript.jsonl`.
+- `server/events.mjs`: Incremental NDJSON tailer for `~/.cache/agent-office/events.ndjson`.
+- `server/demo.mjs`: 6-agent live studio simulator for Demo mode.
+- `server/store.mjs`: Unified snapshot merger, idle/coffee lifecycle, throttled SSE broadcaster.
+- `server/index.mjs`: Pure `node:http` server (`127.0.0.1:4318`) with `/api/health`, `/api/state`, `/api/events`, `/api/mode`, and static `dist/`.
+- `src/palette.ts`: 16-bit late-night studio palette and deterministic character appearance generator.
+- `src/officeMap.ts`: `30x17` tile map (`480x270`), zones, anchors, and 4-dir BFS pathfinding.
+- `src/sprites.ts`: Procedural pixel-art environment, animated furniture/monitors, characters, and bubbles.
+- `src/simulation.ts`: 60 FPS character state machine, BFS routing, and ambient particles.
+- `src/renderer.ts`: Layered Canvas 2D pixel-perfect renderer with Y-sorting, lamp glow, and hit-testing.
+- `src/audio.ts`: Optional muted-by-default procedural Web Audio cues.
+- `src/hud.ts`: Top KPI bar, collapsible roster/inspector sidebar, live feed, keyboard shortcuts.
+- `src/main.ts`: App bootstrap, SSE connection with reconnect, mode/zoom/sound bindings.
+- `~/.agents/plugins/agent-office-telemetry/`: Global lifecycle hook plugin (`SessionStart`, `PreInvocation`, `PreToolUse`, `PostToolUse`, `Stop`).
+- `~/.local/bin/agent-office`: CLI launcher (`start`, `--bg`, `stop`, `status`).
+
+## Invariants
+1. Zero writes inside `~/.gemini/`; read-only access to `transcript.jsonl` only.
+2. Zero runtime dependencies; zero MCP servers; zero emojis in code, UI, or docs.
+3. Hook emitter must redact secrets, stay fail-open, and always print `{}` to stdout.
+4. Virtual canvas is strictly `480x270` (`30x17` tiles at `16x16` px) with integer-snapped coordinates.
+
+## CLI Commands
+- `pnpm install` — Install devDependencies (Vite, TypeScript, Vitest).
+- `pnpm dev` — Run Vite dev server (proxies `/api` to `http://127.0.0.1:4318`).
+- `pnpm build` — Build static production bundle into `dist/`.
+- `pnpm typecheck` — Run `tsc --noEmit` in strict mode.
+- `pnpm test` — Run Vitest unit and HTTP/SSE integration tests.
+- `pnpm start` — Start production server on `http://127.0.0.1:4318`.

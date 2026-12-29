@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Agent Office - Virtual Pixel Studio</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot" id="conn-dot" aria-hidden="true"></span>
+          <span class="brand-title">Agent Office</span>
+          <span class="brand-sub" id="mode-pill">LIVE</span>
+        </div>
+
+        <div class="kpi-strip" role="status" aria-live="polite">
+          <div class="kpi">
+            <span class="kpi-label">Active</span>
+            <span class="kpi-value" id="kpi-active">0/0</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Tokens</span>
+            <span class="kpi-value" id="kpi-tokens">0</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Cache Hit</span>
+            <span class="kpi-value" id="kpi-cache">0%</span>
+          </div>
+          <div class="kpi" id="kpi-error-wrap" hidden>
+            <span class="kpi-label">Errors</span>
+            <span class="kpi-value kpi-error" id="kpi-errors">0</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="btn" id="btn-mode" title="Toggle Live / Demo mode (D)">Demo</button>
+          <button type="button" class="btn" id="btn-zoom" title="Cycle canvas scale">Fit</button>
+          <button type="button" class="btn" id="btn-labels" title="Toggle floating agent labels" aria-pressed="true">Labels</button>
+          <button type="button" class="btn" id="btn-sound" title="Toggle retro audio cues (M)" aria-pressed="false">Muted</button>
+          <button type="button" class="btn" id="btn-panel" title="Toggle inspector sidebar" aria-expanded="true">Panel</button>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspace">
+        <section class="stage-wrap" aria-label="Pixel-art virtual studio canvas">
+          <div class="canvas-frame" id="canvas-frame">
+            <div class="canvas-stage" id="canvas-stage">
+              <canvas id="office-canvas" width="480" height="270" aria-label="Animated pixel-art office showing live AI agents"></canvas>
+              <div class="label-layer" id="label-layer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <footer class="stage-hint">
+            <span>Click a desk or character to inspect</span>
+            <span>Keys: 1-6 select, D demo, M audio, Esc clear</span>
+          </footer>
+        </section>
+
+        <aside class="sidebar" id="sidebar" aria-label="Agent roster and live telemetry">
+          <section class="panel-section">
+            <div class="section-head">
+              <h2>Agents</h2>
+              <span class="section-meta" id="roster-count">0</span>
+            </div>
+            <ul class="roster scroller" id="roster"></ul>
+          </section>
+
+          <section class="panel-section inspector-section">
+            <div class="section-head">
+              <h2>Inspector</h2>
+              <button type="button" class="btn-ghost" id="btn-clear-sel" hidden>Clear</button>
+            </div>
+            <div id="inspector" class="inspector scroller"></div>
+          </section>
+
+          <section class="panel-section feed-section">
+            <div class="section-head">
+              <h2>Activity Feed</h2>
+              <span class="section-meta" id="feed-count">0</span>
+            </div>
+            <ul class="feed scroller" id="feed"></ul>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
